@@ -1,0 +1,17 @@
+Measurement Count = COUNTROWS('bi_measurement_fact')
+
+Pass Count = CALCULATE([Measurement Count], 'bi_measurement_fact'[passed] = TRUE())
+
+Fail Count = CALCULATE([Measurement Count], 'bi_measurement_fact'[passed] = FALSE())
+
+Measurement Yield = DIVIDE([Pass Count], [Measurement Count])
+
+Failure Rate = DIVIDE([Fail Count], [Measurement Count])
+
+ETL Accepted = SUM('bi_import_quality'[accepted])
+
+ETL Rejected = SUM('bi_import_quality'[rejected])
+
+ETL Duplicates = SUM('bi_import_quality'[duplicates])
+
+ETL Reject Rate = DIVIDE([ETL Rejected], [ETL Accepted] + [ETL Rejected] + [ETL Duplicates])

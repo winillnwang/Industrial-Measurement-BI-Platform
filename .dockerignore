@@ -1,0 +1,10 @@
+.venv
+.git
+__pycache__
+db.sqlite3
+.env
+reports
+logs
+.pytest_cache
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

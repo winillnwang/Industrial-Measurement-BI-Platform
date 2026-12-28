@@ -1,0 +1,207 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "df6001922b4d59f39a5b",
+  "position": {
+    "x": 20,
+    "y": 518,
+    "width": 1240,
+    "height": 302,
+    "z": 11,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "measured_at"
+                }
+              },
+              "queryRef": "bi_measurement_fact.measured_at",
+              "nativeQueryRef": "量測時間",
+              "active": true,
+              "displayName": "量測時間"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "source_id"
+                }
+              },
+              "queryRef": "bi_measurement_fact.source_id",
+              "nativeQueryRef": "來源識別碼",
+              "active": true,
+              "displayName": "來源識別碼"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "device_code"
+                }
+              },
+              "queryRef": "bi_measurement_fact.device_code",
+              "nativeQueryRef": "設備",
+              "active": true,
+              "displayName": "設備"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "metric"
+                }
+              },
+              "queryRef": "bi_measurement_fact.metric",
+              "nativeQueryRef": "項目",
+              "active": true,
+              "displayName": "項目"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "unit"
+                }
+              },
+              "queryRef": "bi_measurement_fact.unit",
+              "nativeQueryRef": "單位",
+              "active": true,
+              "displayName": "單位"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "value"
+                }
+              },
+              "queryRef": "bi_measurement_fact.value",
+              "nativeQueryRef": "讀值",
+              "active": true,
+              "displayName": "讀值"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "lsl"
+                }
+              },
+              "queryRef": "bi_measurement_fact.lsl",
+              "nativeQueryRef": "規格下限",
+              "active": true,
+              "displayName": "規格下限"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "usl"
+                }
+              },
+              "queryRef": "bi_measurement_fact.usl",
+              "nativeQueryRef": "規格上限",
+              "active": true,
+              "displayName": "規格上限"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "result"
+                }
+              },
+              "queryRef": "bi_measurement_fact.result",
+              "nativeQueryRef": "判定",
+              "active": true,
+              "displayName": "判定"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi_measurement_fact"
+                  }
+                },
+                "Property": "measured_at"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'量測明細'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

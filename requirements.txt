@@ -1,0 +1,7 @@
+-r requirements-core.txt
+pandas>=3.0.0,<4
+numpy>=2.0,<3
+scipy>=1.15,<2
+openpyxl>=3.1,<4
+PyVISA>=1.14,<2
+PyVISA-sim>=0.7,<1

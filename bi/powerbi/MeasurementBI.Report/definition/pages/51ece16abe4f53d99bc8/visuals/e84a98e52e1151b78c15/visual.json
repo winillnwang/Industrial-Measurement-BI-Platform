@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "e84a98e52e1151b78c15",
+  "position": {
+    "x": 335,
+    "y": 104,
+    "width": 295,
+    "height": 112,
+    "z": 1,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "Pass Count"
+                }
+              },
+              "queryRef": "bi_measurement_fact.Pass Count",
+              "nativeQueryRef": "合格筆數",
+              "displayName": "合格筆數"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "c5ae18d3798e5b5b867e",
+  "position": {
+    "x": 20,
+    "y": 146,
+    "width": 1240,
+    "height": 674,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_import_quality"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "bi_import_quality.id",
+              "nativeQueryRef": "批次",
+              "active": true,
+              "displayName": "批次"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_import_quality"
+                    }
+                  },
+                  "Property": "started_at"
+                }
+              },
+              "queryRef": "bi_import_quality.started_at",
+              "nativeQueryRef": "匯入時間",
+              "active": true,
+              "displayName": "匯入時間"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_import_quality"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "bi_import_quality.source",
+              "nativeQueryRef": "來源",
+              "active": true,
+              "displayName": "來源"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_import_quality"
+                    }
+                  },
+                  "Property": "accepted"
+                }
+              },
+              "queryRef": "bi_import_quality.accepted",
+              "nativeQueryRef": "接受",
+              "active": true,
+              "displayName": "接受"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_import_quality"
+                    }
+                  },
+                  "Property": "duplicates"
+                }
+              },
+              "queryRef": "bi_import_quality.duplicates",
+              "nativeQueryRef": "重複",
+              "active": true,
+              "displayName": "重複"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_import_quality"
+                    }
+                  },
+                  "Property": "rejected"
+                }
+              },
+              "queryRef": "bi_import_quality.rejected",
+              "nativeQueryRef": "拒絕",
+              "active": true,
+              "displayName": "拒絕"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi_import_quality"
+                  }
+                },
+                "Property": "id"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'匯入批次明細'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

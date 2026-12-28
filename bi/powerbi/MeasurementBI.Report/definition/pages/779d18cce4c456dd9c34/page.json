@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "779d18cce4c456dd9c34",
+  "displayName": "ETL 匯入品質",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 840
+}

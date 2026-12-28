@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "79b1860209875ca3bc3d",
+  "position": {
+    "x": 650,
+    "y": 104,
+    "width": 295,
+    "height": 112,
+    "z": 2,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_measurement_fact"
+                    }
+                  },
+                  "Property": "Measurement Yield"
+                }
+              },
+              "queryRef": "bi_measurement_fact.Measurement Yield",
+              "nativeQueryRef": "量測合格率",
+              "displayName": "量測合格率"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

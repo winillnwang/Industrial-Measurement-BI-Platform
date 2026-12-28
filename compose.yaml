@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: measurement_bi
+      POSTGRES_USER: measurement
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD first}
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U measurement -d measurement_bi"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  web:
+    build: .
+    environment:
+      DB_ENGINE: postgresql
+      DB_NAME: measurement_bi
+      DB_USER: measurement
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD first}
+      DB_HOST: db
+      DJANGO_DEBUG: '1'
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "python manage.py migrate && python manage.py seed_demo --if-empty && python manage.py runserver 0.0.0.0:8000"
+volumes:
+  pg_data:

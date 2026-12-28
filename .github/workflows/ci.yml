@@ -1,0 +1,41 @@
+name: Python CI
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: measurement_bi
+          POSTGRES_USER: measurement
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U measurement -d measurement_bi"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - name: Test SQLite
+        run: python -m pytest -q
+      - name: Test PostgreSQL and BI views
+        env:
+          DB_ENGINE: postgresql
+          DB_NAME: measurement_bi
+          DB_USER: measurement
+          DB_PASSWORD: ci-only-password
+        run: |
+          python -m pytest -q
+          python manage.py migrate --noinput
+          python manage.py seed_demo --start 2026-12-15 --days 2 --samples 3
+          PGPASSWORD="$DB_PASSWORD" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 -f bi/views.sql
+          PGPASSWORD="$DB_PASSWORD" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 -c 'SELECT count(*) FROM bi_measurement_fact' -c 'SELECT sum(accepted) FROM bi_import_quality'
